@@ -1,0 +1,16 @@
+name: unzip images
+on: {push: {paths: ['images.zip']}}
+permissions: {contents: write}
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o images.zip
+          rm images.zip
+          git config user.name bot
+          git config user.email bot@github.com
+          git add images
+          git commit -m 'Add product images' || exit 0
+          git push
