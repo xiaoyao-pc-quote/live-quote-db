@@ -1,5 +1,5 @@
 name: unzip images
-on: {push: {paths: ['images.zip']}}
+on: {push: {paths: ['images.zip', 'images1.zip', 'images2.zip']}}
 permissions: {contents: write}
 jobs:
   unzip:
@@ -7,10 +7,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o images.zip
-          rm images.zip
+          for z in images.zip images1.zip images2.zip; do if [ -f "$z" ]; then unzip -o "$z"; rm "$z"; fi; done
           git config user.name bot
           git config user.email bot@github.com
           git add images
+          git add -u
           git commit -m 'Add product images' || exit 0
           git push
